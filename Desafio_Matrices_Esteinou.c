@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 int main() {
-    int AND[4][3];
+    int AND[4][3]; 
     int OR[4][3];
     int XOR[4][3];
     int NAND[4][3];
