@@ -111,3 +111,130 @@ int main() {
 
     return 0;
 }
+
+30/11
+5) Vectores: 
+
+#include <stdio.h>
+
+void calcular(int vector[], int cantidad) {
+    int i;
+    int suma = 0;
+    float promedio;
+
+    for (i = 0; i < cantidad; i++) {
+        suma = suma + vector[i];
+    }
+
+    promedio = (float)suma / cantidad;
+
+    printf("\nLa suma de los valores es: %d\n", suma);
+    printf("El promedio es: %.2f\n", promedio);
+}
+
+int main() {
+
+    int vector[10];
+    int i, j;
+    int auxiliar;
+
+    for (i = 0; i < 10; i++) {
+        printf("Ingrese el dato %d: ", i + 1);
+        scanf("%d", &vector[i]);
+    }
+
+    for (i = 0; i < 10; i++) {
+        for (j = i + 1; j < 10; j++) {
+
+            if (vector[i] < vector[j]) {
+                auxiliar = vector[i];
+                vector[i] = vector[j];
+                vector[j] = auxiliar;
+            }
+        }
+    }
+
+    printf("\nVector ordenado de mayor a menor:\n");
+
+    for (i = 0; i < 10; i++) {
+        printf("%d\n", vector[i]);
+    }
+
+    calcular(vector, 10);
+
+    return 0;
+}
+
+DESAFIO:
+
+#include <stdio.h>
+
+int main() {
+
+    int vector[5];
+    int i;
+    int opcion;
+    int posicion;
+
+    for (i = 0; i < 5; i++) {
+        printf("Ingrese el dato %d: ", i + 1);
+        scanf("%d", &vector[i]);
+    }
+
+    do {
+        printf("\nMENU\n");
+        printf("1. Consultar un dato\n");
+        printf("2. Modificar un dato\n");
+        printf("3. Mostrar todos los datos\n");
+        printf("4. Finalizar\n");
+
+        printf("\nIngrese una opcion: ");
+        scanf("%d", &opcion);
+
+        if (opcion == 1) {
+
+            printf("Ingrese la posicion que desea consultar (1-5): ");
+            scanf("%d", &posicion);
+
+            if (posicion >= 1 && posicion <= 5) {
+                printf("El dato es: %d\n", vector[posicion - 1]);
+            } else {
+                printf("Posicion incorrecta.\n");
+            }
+
+        } else if (opcion == 2) {
+
+            printf("Ingrese la posicion que desea modificar (1-5): ");
+            scanf("%d", &posicion);
+
+            if (posicion >= 1 && posicion <= 5) {
+                printf("Ingrese el nuevo valor: ");
+                scanf("%d", &vector[posicion - 1]);
+
+                printf("Dato modificado correctamente.\n");
+            } else {
+                printf("Posicion incorrecta.\n");
+            }
+
+        } else if (opcion == 3) {
+
+            printf("\nDatos del vector:\n");
+
+            for (i = 0; i < 5; i++) {
+                printf("Dato %d: %d\n", i + 1, vector[i]);
+            }
+
+        } else if (opcion == 4) {
+
+            printf("\nFin del programa.\n");
+
+        } else {
+
+            printf("\nOpcion incorrecta.\n");
+        }
+
+    } while (opcion != 4);
+
+    return 0;
+}
+
