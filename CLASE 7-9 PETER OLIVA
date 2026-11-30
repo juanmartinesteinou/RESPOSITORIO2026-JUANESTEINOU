@@ -127,3 +127,107 @@ int main() {
 
     return 0;
 }
+
+Estructuras 30/11
+desafío:
+
+#include <stdio.h>
+
+typedef struct {
+    int edad;
+    char iniciales[10];
+    char tipoSangre[5];
+    float altura;
+} Paciente;
+
+int main() {
+
+    Paciente paciente;
+    int opcion;
+
+    printf("Ingrese la edad: ");
+    scanf("%d", &paciente.edad);
+
+    printf("Ingrese las iniciales: ");
+    scanf("%s", paciente.iniciales);
+
+    printf("Ingrese el tipo de sangre: ");
+    scanf("%s", paciente.tipoSangre);
+
+    printf("Ingrese la altura en metros: ");
+    scanf("%f", &paciente.altura);
+
+    do {
+
+        printf("\nMENU DE CONSULTA\n");
+        printf("1. Consultar edad\n");
+        printf("2. Consultar iniciales\n");
+        printf("3. Consultar tipo de sangre\n");
+        printf("4. Consultar altura\n");
+        printf("5. Finalizar\n");
+
+        printf("\nIngrese una opcion: ");
+        scanf("%d", &opcion);
+
+        if (opcion == 1) {
+
+            printf("Edad: %d\n", paciente.edad);
+
+        } else if (opcion == 2) {
+
+            printf("Iniciales: %s\n", paciente.iniciales);
+
+        } else if (opcion == 3) {
+
+            printf("Tipo de sangre: %s\n", paciente.tipoSangre);
+
+        } else if (opcion == 4) {
+
+            printf("Altura: %.2f metros\n", paciente.altura);
+
+        } else if (opcion == 5) {
+
+            printf("\nFin del programa.\n");
+
+        } else {
+
+            printf("\nOpcion incorrecta.\n");
+        }
+
+    } while (opcion != 5);
+
+    return 0;
+}
+
+DESAFÍO STRING:
+
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+
+    char respuesta[20];
+
+    do {
+
+        printf("Escriba continuar o finalizar: ");
+        scanf("%19s", respuesta);
+
+        if (strcmp(respuesta, "continuar") == 0) {
+
+            printf("El programa continua.\n");
+
+        } else if (strcmp(respuesta, "finalizar") == 0) {
+
+            printf("El programa finalizo.\n");
+
+        } else {
+
+            printf("ERROR: palabra incorrecta.\n");
+        }
+
+    } while (strcmp(respuesta, "finalizar") != 0);
+
+    return 0;
+}
+
